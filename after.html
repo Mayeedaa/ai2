@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing Card Component</title>
+  <style>
+    .card {
+      width: 300px;
+      margin: 20px auto;
+      background-color: #fff;
+      box-shadow: 0 0 10px #ccc;
+      padding: 20px;
+      border-radius: 8px;
+      text-align: left;
+      font-family: Arial, sans-serif;
+    }
+
+    .card .title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .card .price {
+      font-size: 18px;
+      color: green;
+      margin-bottom: 15px;
+    }
+
+    .card .features {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 15px;
+    }
+
+    .card .features li {
+      padding: 4px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .card .btn {
+      background: blue;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .card .btn:hover {
+      background: darkblue;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  function createCard(title, price, features) {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    card.innerHTML = `
+      <h2 class="title">${title}</h2>
+      <p class="price">${price}</p>
+      <ul class="features">
+        ${features.map(f => `<li>${f}</li>`).join('')}
+      </ul>
+      <button class="btn">Start Trial</button>
+    `;
+
+    document.body.appendChild(card);
+  }
+
+
+  createCard("Basic Plan", "$9.99 /month", [
+    "1 GB Storage",
+    "Basic Support",
+    "All Core Features"
+  ]);
+</script>
+
+</body>
+</html>
